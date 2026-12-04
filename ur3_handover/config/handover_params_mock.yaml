@@ -1,0 +1,48 @@
+# Mock-hardware handover (MoveIt only, gripper simulated). Positions in base_link (m).
+# zone_center is where the OBJECT (TCP = tool0 + tcp_offset along tool Z) is presented,
+# not tool0. Check it in RViz (blue box on /ur3_handover/markers) before moving.
+ur3_handover:
+  ros__parameters:
+    mode: mock                         # refuses to run on the real arm
+    confirm_each_motion: false
+    max_velocity_scaling_factor: 0.3
+    max_acceleration_scaling_factor: 0.3
+    tcp_offset: 0.174                  # tool0 -> fingertip centre, same as ur3_pick_up
+    robot_ip: 192.168.86.7
+    gripper_port: 63352
+    gripper_speed: 60
+    gripper_force: 80
+    require_object_detected: true      # abort if the fingers close on nothing
+    object_size: [0.05, 0.05, 0.12]    # collision box around the held object
+
+    zone_center: [-0.25, 0.35, 0.20]
+    zone_half_extents: [0.15, 0.10, 0.08]
+    zone_yaw_deg: 0.0
+    zone_margin: 0.02
+    orientation_mode: outward          # tool +Z points away from the base, toward the receiver
+    outward_tilt_down_deg: 45.0         # present the object tilted 45 deg down toward the person
+    handover_rpy_deg: [180.0, 0.0, 0.0]  # used only when orientation_mode: rpy
+    approach_height: 0.08              # approach from this far ABOVE the handover point;
+                                       # after release the arm retreats back up to it
+
+    target_source: fixed               # fixed | hand (needs calibrated camera + hand node)
+    hand_topic: /ur3_handover/hand_point
+    hand_timeout: 15.0
+    hand_max_age: 0.5
+    hand_standoff: 0.08
+    hand_keepout: 0.06
+
+    release_trigger: keyboard          # keyboard | force | either
+    release_timeout: 120.0             # no release -> return home still holding
+    settle_time: 3.0
+    wrench_topic: /force_torque_sensor_broadcaster/wrench
+    pull_threshold_n: 8.0
+    pull_hold_s: 0.3
+    gripper_open_delay: 0.0
+    release_object_behavior: keep           # keep: leave box where released | remove: person took it | auto
+    hold_markers_at_end: true          # keep zone/object markers visible until Enter
+    plan_only: false                   # true = plan + draw in RViz only, no motion, no gripper
+    max_joint_travel: 3.2              # rad; reject plans that spin a joint ~>180 deg (cable wrap)
+    planning_retries: 5
+    # keep-out boxes "cx cy cz sx sy sz; ..." in base_link (m). Get points with RViz "Publish Point".
+    obstacle_boxes: ""
