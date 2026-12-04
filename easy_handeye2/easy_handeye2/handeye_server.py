@@ -4,6 +4,7 @@ import rclpy
 from rclpy.executors import MultiThreadedExecutor
 import std_msgs
 import easy_handeye2_msgs as ehm
+import easy_handeye2_msgs.srv  # noqa: F401  (load ehm.srv explicitly)
 from rclpy.executors import ExternalShutdownException
 
 import easy_handeye2 as hec

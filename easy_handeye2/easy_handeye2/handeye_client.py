@@ -2,6 +2,7 @@ import rclpy
 import easy_handeye2 as hec
 from easy_handeye2.handeye_calibration import HandeyeCalibrationParameters
 import easy_handeye2_msgs as ehm
+import easy_handeye2_msgs.srv  # noqa: F401  (load ehm.srv explicitly)
 
 
 class HandeyeClient:
